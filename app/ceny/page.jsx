@@ -232,8 +232,8 @@ export default function PriceSection() {
             <span className={styles.titleGradient}> фитнес-услуг</span>
           </h2>
           <p className={styles.subtitle}>
-            Соловьев Михаил и Петухова Елена — профессиональные тренеры в Москве
-            (метро Савеловская)
+            Соловьев Михаил и Петухова Елена — профессиональные тренеры в
+            Одинцово
           </p>
           <p className={styles.freeBadge}>
             Индивидуальный подход к каждому клиенту. <br />

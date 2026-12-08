@@ -11,7 +11,7 @@ export default function Hero() {
       <div className={styles.heroImageWrapper}>
         <Image
           src={fonMih}
-          alt="Персональный тренер Михаил Соловьев проводит силовую тренировку в Москве (метро Савеловская)"
+          alt="Персональный тренер Михаил Соловьев проводит силовую тренировку в Одинцово"
           fill
           className={styles.heroImage}
           priority // Важно для LCP!
@@ -31,10 +31,7 @@ export default function Hero() {
 
         <h1 className={styles.title}>
           Персональные фитнес-тренеры
-          <span className={styles.titleGradient}>
-            {" "}
-            в Москве (метро Савеловская)
-          </span>
+          <span className={styles.titleGradient}> в Одинцово</span>
         </h1>
 
         <p className={styles.subtitle}>

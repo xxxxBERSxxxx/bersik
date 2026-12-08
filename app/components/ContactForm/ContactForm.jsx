@@ -1,15 +1,15 @@
-'use client';
-import { useState } from 'react';
-import styles from './ContactForm.module.css';
+"use client";
+import { useState } from "react";
+import styles from "./ContactForm.module.css";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    email: '',
-    goal: '',
-    trainer: '',
-    message: ''
+    name: "",
+    phone: "",
+    email: "",
+    goal: "",
+    trainer: "",
+    message: "",
   });
 
   const [errors, setErrors] = useState({});
@@ -17,43 +17,43 @@ export default function ContactForm() {
   const [loading, setLoading] = useState(false);
 
   const goals = [
-    { value: '', label: 'Выберите цель' },
-    { value: 'weight-loss', label: 'Снижение веса' },
-    { value: 'muscle-gain', label: 'Набор мышечной массы' },
-    { value: 'rehabilitation', label: 'Реабилитация после травмы' },
-    { value: 'posture', label: 'Коррекция осанки' },
-    { value: 'functional', label: 'Функциональный тренинг' },
-    { value: 'general', label: 'Общее оздоровление' },
-    { value: 'online', label: 'Онлайн-тренировки' }
+    { value: "", label: "Выберите цель" },
+    { value: "weight-loss", label: "Снижение веса" },
+    { value: "muscle-gain", label: "Набор мышечной массы" },
+    { value: "rehabilitation", label: "Реабилитация после травмы" },
+    { value: "posture", label: "Коррекция осанки" },
+    { value: "functional", label: "Функциональный тренинг" },
+    { value: "general", label: "Общее оздоровление" },
+    { value: "online", label: "Онлайн-тренировки" },
   ];
 
   const trainers = [
-    { value: '', label: 'Любой тренер' },
-    { value: 'elena', label: 'Елена Петухова' },
-    { value: 'mikhail', label: 'Михаил Соловьев' }
+    { value: "", label: "Любой тренер" },
+    { value: "elena", label: "Елена Петухова" },
+    { value: "mikhail", label: "Михаил Соловьев" },
   ];
 
   const validate = () => {
     const newErrors = {};
-    
+
     if (!formData.name.trim()) {
-      newErrors.name = 'Введите ваше имя';
+      newErrors.name = "Введите ваше имя";
     } else if (formData.name.trim().length < 2) {
-      newErrors.name = 'Имя должно содержать минимум 2 символа';
+      newErrors.name = "Имя должно содержать минимум 2 символа";
     }
-    
+
     if (!formData.phone.trim()) {
-      newErrors.phone = 'Введите номер телефона';
+      newErrors.phone = "Введите номер телефона";
     } else if (!/^[\+]?[0-9\s\-\(\)]{10,18}$/.test(formData.phone.trim())) {
-      newErrors.phone = 'Введите корректный номер телефона';
+      newErrors.phone = "Введите корректный номер телефона";
     }
 
     if (formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = 'Введите корректный email';
+      newErrors.email = "Введите корректный email";
     }
 
     if (!formData.goal) {
-      newErrors.goal = 'Выберите цель тренировок';
+      newErrors.goal = "Выберите цель тренировок";
     }
 
     setErrors(newErrors);
@@ -62,29 +62,36 @@ export default function ContactForm() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
     // Очищаем ошибку при вводе
     if (errors[name]) {
-      setErrors(prev => ({ ...prev, [name]: '' }));
+      setErrors((prev) => ({ ...prev, [name]: "" }));
     }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!validate()) return;
 
     setLoading(true);
 
     try {
       // Имитация отправки
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
-      console.log('Form data:', formData);
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+
+      console.log("Form data:", formData);
       setSubmitted(true);
-      setFormData({ name: '', phone: '', email: '', goal: '', trainer: '', message: '' });
+      setFormData({
+        name: "",
+        phone: "",
+        email: "",
+        goal: "",
+        trainer: "",
+        message: "",
+      });
     } catch (error) {
-      console.error('Ошибка отправки:', error);
+      console.error("Ошибка отправки:", error);
     } finally {
       setLoading(false);
     }
@@ -100,9 +107,10 @@ export default function ContactForm() {
               <span className={styles.successEmoji}>🎉</span>
               <h3 className={styles.successTitle}>Заявка отправлена!</h3>
               <p className={styles.successText}>
-                Мы свяжемся с вами в ближайшее время для уточнения деталей и подбора удобного времени
+                Мы свяжемся с вами в ближайшее время для уточнения деталей и
+                подбора удобного времени
               </p>
-              <button 
+              <button
                 className={styles.resetBtn}
                 onClick={() => setSubmitted(false)}
               >
@@ -125,11 +133,15 @@ export default function ContactForm() {
             #CONTACT_FORM
           </div>
           <h2 className={styles.title}>
-            Запишитесь на
-            <span className={styles.titleGradient}> бесплатную консультацию</span>
+            Запишитесь на <tr />
+            <span className={styles.titleGradient}>
+              {" "}
+              бесплатную консультацию
+            </span>
           </h2>
           <p className={styles.subtitle}>
-            Оставьте заявку — и мы подберем для вас идеального тренера и программу тренировок
+            Оставьте заявку — и мы подберем для вас идеального тренера и
+            программу тренировок
           </p>
           <div className={styles.underline}></div>
         </div>
@@ -137,7 +149,7 @@ export default function ContactForm() {
         {/* Форма */}
         <div className={styles.formCard}>
           <div className={styles.cardGlow}></div>
-          
+
           <form onSubmit={handleSubmit} className={styles.form} noValidate>
             <div className={styles.formGrid}>
               {/* Имя */}
@@ -146,7 +158,9 @@ export default function ContactForm() {
                   <span className={styles.labelIcon}>👤</span>
                   Ваше имя *
                 </label>
-                <div className={`${styles.inputWrapper} ${errors.name ? styles.inputError : ''}`}>
+                <div
+                  className={`${styles.inputWrapper} ${errors.name ? styles.inputError : ""}`}
+                >
                   <input
                     type="text"
                     name="name"
@@ -156,7 +170,9 @@ export default function ContactForm() {
                     className={styles.input}
                   />
                 </div>
-                {errors.name && <span className={styles.errorText}>{errors.name}</span>}
+                {errors.name && (
+                  <span className={styles.errorText}>{errors.name}</span>
+                )}
               </div>
 
               {/* Телефон */}
@@ -165,7 +181,9 @@ export default function ContactForm() {
                   <span className={styles.labelIcon}>📞</span>
                   Телефон *
                 </label>
-                <div className={`${styles.inputWrapper} ${errors.phone ? styles.inputError : ''}`}>
+                <div
+                  className={`${styles.inputWrapper} ${errors.phone ? styles.inputError : ""}`}
+                >
                   <input
                     type="tel"
                     name="phone"
@@ -175,7 +193,9 @@ export default function ContactForm() {
                     className={styles.input}
                   />
                 </div>
-                {errors.phone && <span className={styles.errorText}>{errors.phone}</span>}
+                {errors.phone && (
+                  <span className={styles.errorText}>{errors.phone}</span>
+                )}
               </div>
 
               {/* Email */}
@@ -184,7 +204,9 @@ export default function ContactForm() {
                   <span className={styles.labelIcon}>📧</span>
                   Email
                 </label>
-                <div className={`${styles.inputWrapper} ${errors.email ? styles.inputError : ''}`}>
+                <div
+                  className={`${styles.inputWrapper} ${errors.email ? styles.inputError : ""}`}
+                >
                   <input
                     type="email"
                     name="email"
@@ -194,7 +216,9 @@ export default function ContactForm() {
                     className={styles.input}
                   />
                 </div>
-                {errors.email && <span className={styles.errorText}>{errors.email}</span>}
+                {errors.email && (
+                  <span className={styles.errorText}>{errors.email}</span>
+                )}
               </div>
 
               {/* Цель */}
@@ -203,14 +227,16 @@ export default function ContactForm() {
                   <span className={styles.labelIcon}>🎯</span>
                   Цель тренировок *
                 </label>
-                <div className={`${styles.selectWrapper} ${errors.goal ? styles.inputError : ''}`}>
+                <div
+                  className={`${styles.selectWrapper} ${errors.goal ? styles.inputError : ""}`}
+                >
                   <select
                     name="goal"
                     value={formData.goal}
                     onChange={handleChange}
                     className={styles.select}
                   >
-                    {goals.map(goal => (
+                    {goals.map((goal) => (
                       <option key={goal.value} value={goal.value}>
                         {goal.label}
                       </option>
@@ -218,7 +244,9 @@ export default function ContactForm() {
                   </select>
                   <span className={styles.selectArrow}>▾</span>
                 </div>
-                {errors.goal && <span className={styles.errorText}>{errors.goal}</span>}
+                {errors.goal && (
+                  <span className={styles.errorText}>{errors.goal}</span>
+                )}
               </div>
 
               {/* Тренер */}
@@ -234,7 +262,7 @@ export default function ContactForm() {
                     onChange={handleChange}
                     className={styles.select}
                   >
-                    {trainers.map(trainer => (
+                    {trainers.map((trainer) => (
                       <option key={trainer.value} value={trainer.value}>
                         {trainer.label}
                       </option>
@@ -269,15 +297,17 @@ export default function ContactForm() {
                 <input type="checkbox" required className={styles.checkbox} />
                 <span className={styles.checkmark}></span>
                 <span className={styles.agreementText}>
-                  Я согласен на обработку персональных данных и принимаю условия{' '}
-                  <a href="/privacy" className={styles.agreementLink}>политики конфиденциальности</a>
+                  Я согласен на обработку персональных данных и принимаю условия{" "}
+                  <a href="/privacy" className={styles.agreementLink}>
+                    политики конфиденциальности
+                  </a>
                 </span>
               </label>
             </div>
 
             {/* Кнопка отправки */}
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               className={styles.submitBtn}
               disabled={loading}
             >
@@ -311,7 +341,9 @@ export default function ContactForm() {
           <div className={styles.infoDivider}></div>
           <div className={styles.infoItem}>
             <span className={styles.infoIcon}>🎁</span>
-            <span className={styles.infoText}>Первая консультация — бесплатно</span>
+            <span className={styles.infoText}>
+              Первая консультация — бесплатно
+            </span>
           </div>
         </div>
       </div>

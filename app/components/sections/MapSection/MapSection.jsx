@@ -4,7 +4,7 @@ import styles from "./MapSection.module.css";
 
 export default function MapSection() {
   const [selectedTransport, setSelectedTransport] = useState("auto");
-  const coordinates = { lat: 55.796647, lon: 37.59518 };
+  const coordinates = { lat: 55.691456, lon: 37.306766 };
 
   const transportModes = [
     { id: "auto", icon: "🚗", label: "Авто" },
@@ -42,8 +42,7 @@ export default function MapSection() {
             <span className={styles.titleGradient}> добраться</span>
           </h2>
           <p className={styles.subtitle}>
-            Мы находимся в Москве (метро Савеловская). Постройте удобный маршрут
-            прямо сейчас!
+            Мы находимся в Одинцово. Постройте удобный маршрут прямо сейчас!
           </p>
           <div className={styles.underline}></div>
         </div>
